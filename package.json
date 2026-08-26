@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "set BROWSERSLIST=last 2 Chrome versions && vite --port 3001",
-    "dev": "set BROWSERSLIST=last 2 Chrome versions && vite --port 3001",
-    "build": "set BROWSERSLIST=last 2 Chrome versions && vite build",
+    "start": "vite --port 3001",
+    "dev": "vite --port 3001",
+    "build": "vite build",
     "preview": "vite preview --port 3001"
   },
   "dependencies": {
@@ -15,7 +15,10 @@
     "react-router-dom": "^6.11.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^2.2.0",
-    "vite": "^3.2.11"
+    "@vitejs/plugin-react-swc": "^3.7.2",
+    "vite": "^5.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
