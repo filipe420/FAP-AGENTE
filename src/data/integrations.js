@@ -108,6 +108,20 @@ export const INTEGRATIONS = [
     tools: ['13 tools', 'Benefício por NB', 'Consultar CPF', 'Listar pendências'],
     category: 'sibe',
   },
+  {
+    id: 'elasticsearch',
+    name: 'Elasticsearch',
+    shortName: 'Elastic',
+    icon: 'Layers',
+    color: '#FEC514',
+    description: 'Servidor de logs via Elasticsearch MCP Server oficial — busca, queries DSL, análise de índices',
+    server: 'elastic/mcp-server-elasticsearch (SSE)',
+    details: 'Transporte streamableHttp (/_mcp/sse) — em análise para implantação',
+    status: 'token-required',
+    tools: ['Listar índices', 'Busca por texto', 'Query DSL', 'Contagem e agregações'],
+    category: 'logs',
+    badge: 'Novo',
+  },
 ]
 
 export const PROFILES = [

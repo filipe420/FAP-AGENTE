@@ -33,11 +33,12 @@ const LAYERS = [
     title: 'Agent Layer',
     color: '#2670E8',
     items: [
-      { name: 'Skills (18)', desc: 'implementar-prototipo, buscar-bugs, sonar-triagem...' },
-      { name: 'Steering Rules', desc: 'Jenkins, UCD, SIBE, SharePoint — gatilhos automáticos' },
+      { name: 'Skills (19)', desc: 'implementar-prototipo, buscar-bugs, sonar-triagem...' },
+      { name: 'Steering Rules', desc: 'Jenkins, UCD, SIBE, SharePoint, Elasticsearch — gatilhos automáticos' },
+      { name: 'Memória Institucional', desc: 'memorias/ — conhecimento acumulado entre sessões' },
       { name: 'Orchestration', desc: 'Decide contexto, ferramentas e ordem de execução' },
     ],
-    description: '18 skills especializadas + steering files que definem comportamento automático por domínio. Cada skill sabe exatamente o que fazer e quando perguntar.',
+    description: '19 skills especializadas + steering files que definem comportamento automático por domínio. A memória institucional garante que o conhecimento do time persiste entre sessões. Cada skill sabe exatamente o que fazer e quando perguntar.',
   },
   {
     id: 'context',
@@ -48,9 +49,10 @@ const LAYERS = [
       { name: 'fap-backend', desc: 'Java 21 + Spring Boot — controllers, services, entities' },
       { name: 'fap-frontend', desc: 'React 17 + MUI 4 — componentes, padrões visuais' },
       { name: 'fap-agente', desc: 'Skills, templates, steering, documentação técnica' },
+      { name: 'memorias/', desc: 'Conhecimento institucional acumulado — 11 domínios' },
       { name: 'CHANGELOG.json', desc: 'Versões, novidades, o que precisa configurar' },
     ],
-    description: 'O código dos repositórios FAP é o contexto vivo do agente. Diferente de documentação estática, ele lê o estado atual do código para cada tarefa.',
+    description: 'O código dos repositórios FAP é o contexto vivo do agente. A pasta memorias/ armazena conhecimento institucional acumulado nas sessões. Diferente de documentação estática, ele lê o estado atual do código para cada tarefa.',
   },
   {
     id: 'tools',
@@ -65,6 +67,7 @@ const LAYERS = [
       { name: 'MCP SharePoint', desc: '8 tools · busca semântica · PDF/Word/Excel' },
       { name: 'MCP SIBE', desc: '13 tools · benefícios · CAS 2FA · 55min session' },
       { name: 'MCP SonarQube', desc: 'Issues · triagem · métricas · regras' },
+      { name: 'MCP Elasticsearch', desc: 'SSE · logs · queries DSL · índices' },
       { name: 'ALM CCM (scripts)', desc: 'ler_ccm.py · publicar_ccm.py · OSLC' },
     ],
     description: 'Cada integração é um MCP server rodando localmente. O agente escolhe a ferramenta certa para cada necessidade.',
@@ -175,7 +178,7 @@ export default function ArchitectureSection() {
             <div className="arch__diagram-arrow">↓</div>
             <div className="arch__diagram-node arch__diagram-node--kiro">
               🤖 FAP-AGENTE
-              <span>Kiro v1.4.0</span>
+              <span>Kiro v1.6.0</span>
             </div>
             <div className="arch__diagram-split">
               <div className="arch__diagram-branch">
@@ -189,14 +192,14 @@ export default function ArchitectureSection() {
                 <div className="arch__diagram-arrow">↓</div>
                 <div className="arch__diagram-node arch__diagram-node--tools">
                   🔧 Tools MCP<br />
-                  <span>63+ ferramentas</span>
+                  <span>75+ ferramentas</span>
                 </div>
               </div>
               <div className="arch__diagram-branch">
                 <div className="arch__diagram-arrow">↓</div>
                 <div className="arch__diagram-node arch__diagram-node--skills">
                   ⚡ Skills<br />
-                  <span>18 especializadas</span>
+                  <span>19 especializadas</span>
                 </div>
               </div>
             </div>

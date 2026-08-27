@@ -511,6 +511,57 @@ export const CAPABILITIES = [
     badge: null,
   },
 
+  // ---- MEMÓRIA & CONHECIMENTO ----
+  {
+    id: 'memoria-institucional',
+    category: 'setup',
+    tier: 'primary',
+    icon: 'Brain',
+    name: 'Memória Institucional',
+    tagline: 'O agente aprende e acumula conhecimento entre sessões',
+    problem: 'A cada nova conversa, o time precisa reexplicar regras de negócio, decisões técnicas, soluções de bugs e particularidades do sistema — conhecimento que já foi dito antes, mas não foi retido.',
+    what: 'Sistema de memória persistente em Markdown: o FapAgente aprende nas conversas, salva conhecimento institucional em 11 categorias e consulta automaticamente esse conhecimento nas sessões futuras — sem banco de dados, sem infra extra.',
+    flow: [
+      { step: 1, label: 'Consultar antes de perguntar', desc: 'Busca em memorias/ antes de fazer qualquer pergunta ao usuário' },
+      { step: 2, label: 'Identificar conhecimento novo', desc: 'Regras, decisões, soluções de bugs, fluxos — detectados automaticamente' },
+      { step: 3, label: 'Pedir autorização', desc: 'Nunca salva sem confirmar com o usuário' },
+      { step: 4, label: 'Filtrar segredos', desc: 'Senhas, tokens e credenciais são removidos antes de salvar' },
+      { step: 5, label: 'Persistir por categoria', desc: 'banco-dados, regras-negocio, bugs-solucoes, decisoes, ambientes...' },
+      { step: 6, label: 'Detectar duplicatas/contradições', desc: 'Informa se já está registrado ou se contradiz memória anterior' },
+    ],
+    input: 'Automático — funciona durante qualquer conversa. Ou: "salve isso", "guarde isso", "lembre disso"',
+    output: 'Conhecimento persistido em memorias/*.md — consultado automaticamente nas próximas sessões',
+    benefit: 'O time nunca precisa reexplicar a mesma coisa. O conhecimento acumulado está disponível para todos que usam o agente',
+    command: 'salve isso | o que você sabe sobre X | esqueça / corrija isso',
+    context: ['memorias/ — 11 arquivos por domínio (produto, arquitetura, banco-dados, regras-negocio...)', 'Append-only, versionado com o projeto, legível por qualquer pessoa'],
+    badge: 'Novo',
+  },
+
+  // ---- ELASTICSEARCH ----
+  {
+    id: 'elasticsearch',
+    category: 'deploy',
+    tier: 'secondary',
+    icon: 'Search',
+    name: 'Consultar Logs Elasticsearch',
+    tagline: 'Logs e dados de índices diretamente no chat',
+    problem: 'Diagnosticar erros em produção exige abrir o Kibana, construir queries, filtrar por data e serviço — um processo que interrompe o fluxo de desenvolvimento e exige conhecimento da interface.',
+    what: 'Conecta ao servidor de logs via Elasticsearch MCP Server oficial (elastic/mcp-server-elasticsearch). Busca por texto livre, executa queries DSL, lista índices e analisa padrões de erro diretamente pelo chat.',
+    flow: [
+      { step: 1, label: 'Conectar via SSE', desc: 'Transporte streamableHttp — sem Docker obrigatório' },
+      { step: 2, label: 'Listar índices', desc: 'fap-backend-*, fap-frontend-*, fap-gateway-* disponíveis' },
+      { step: 3, label: 'Buscar logs', desc: 'Texto livre ou query DSL com filtros de data e nível' },
+      { step: 4, label: 'Analisar padrões', desc: 'Contagem de erros 500, timeouts, exceções por período' },
+      { step: 5, label: 'Correlacionar', desc: 'Cruzar com histórico de deploys UCD e builds Jenkins' },
+    ],
+    input: 'Pergunta em linguagem natural: "erros de hoje", "logs pós-deploy", "quantos 500 ocorreram?"',
+    output: 'Logs filtrados, contagens, padrões de erro e diagnóstico formatado',
+    benefit: 'Diagnóstico de produção sem sair do chat — correlaciona logs, deploys e builds em um único contexto',
+    command: 'buscar logs de erro do fap-backend | listar índices do Elasticsearch | quantos erros 500 ocorreram hoje?',
+    context: ['Elasticsearch MCP Server oficial (elastic/mcp-server-elasticsearch)', 'Transporte SSE (/_mcp/sse)', 'VPN obrigatória para acessar o servidor na rede Prevnet'],
+    badge: 'Novo',
+  },
+
   // ---- ESPECIFICAÇÃO ----
   {
     id: 'especificar-ib',

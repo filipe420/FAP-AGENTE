@@ -26,9 +26,9 @@ const TERMINAL_LINES = [
 ]
 
 const STATS = [
-  { value: '18', label: 'skills especializadas' },
-  { value: '8', label: 'integrações ativas' },
-  { value: '63+', label: 'tools MCP' },
+  { value: '19', label: 'skills especializadas' },
+  { value: '9', label: 'integrações ativas' },
+  { value: '75+', label: 'tools MCP' },
   { value: '1', label: 'comando para começar' },
 ]
 
@@ -67,7 +67,7 @@ export default function HeroSection() {
         <div className="hero__content">
           <div className="hero__badge animate-fade-in-up">
             <span className="hero__badge-dot" aria-hidden="true" />
-            <span>FAP-AGENTE v1.4.0 — Dataprev</span>
+            <span>FAP-AGENTE v1.6.0 — Dataprev</span>
           </div>
 
           <h1 className="hero__title animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
@@ -161,7 +161,7 @@ export default function HeroSection() {
 
           {/* Context pills */}
           <div className="hero__context-pills" aria-label="Contextos que o agente conhece">
-            {['fap-backend', 'fap-frontend', 'Oracle FAP', 'ALM EWM', 'Jenkins', 'UCD', 'SharePoint', 'SIBE'].map((pill) => (
+            {['fap-backend', 'fap-frontend', 'Oracle FAP', 'ALM EWM', 'Jenkins', 'UCD', 'SharePoint', 'SIBE', 'Elasticsearch', 'Memória'].map((pill) => (
               <span key={pill} className="hero__context-pill">{pill}</span>
             ))}
           </div>
