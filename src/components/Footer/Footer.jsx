@@ -1,5 +1,16 @@
 import React from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { VERSAO } from '../../data/guia/novidades.js'
 import './Footer.css'
+
+const GUIA_LINKS = [
+  { to: '/guia', label: 'Início do guia' },
+  { to: '/guia/comecar', label: 'Começar aqui' },
+  { to: '/guia/conexoes', label: 'Conexões' },
+  { to: '/guia/credenciais', label: 'Credenciais e segurança' },
+  { to: '/guia/minhas-conexoes', label: 'Minhas conexões' },
+  { to: '/guia/problemas', label: 'Problemas comuns' },
+]
 
 const NAV_LINKS = [
   { id: 'home', label: 'Início' },
@@ -25,9 +36,16 @@ const SKILLS_LIST = [
 ]
 
 export default function Footer() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const scrollTo = (id) => {
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    const rolar = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    if (pathname !== '/') {
+      navigate('/')
+      setTimeout(rolar, 80)
+    } else {
+      rolar()
+    }
   }
 
   return (
@@ -52,7 +70,7 @@ export default function Footer() {
             Contexto real, ferramentas reais, resultados reais.
           </p>
           <div className="footer__meta">
-            <span className="footer__meta-item">v1.4.0</span>
+            <span className="footer__meta-item">v{VERSAO}</span>
             <span className="footer__meta-sep">·</span>
             <span className="footer__meta-item">Runtime: Kiro</span>
             <span className="footer__meta-sep">·</span>
@@ -72,6 +90,14 @@ export default function Footer() {
                 >
                   {link.label}
                 </button>
+              </li>
+            ))}
+          </ul>
+          <h3 className="footer__col-title" style={{ marginTop: 'var(--space-6)' }}>Guia</h3>
+          <ul className="footer__links">
+            {GUIA_LINKS.map((link) => (
+              <li key={link.to}>
+                <Link className="footer__link" to={link.to}>{link.label}</Link>
               </li>
             ))}
           </ul>

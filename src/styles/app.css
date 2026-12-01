@@ -9,6 +9,13 @@ main {
   flex: 1;
 }
 
+/* Enquanto o guia (carregado sob demanda) chega */
+.guia-carregando {
+  padding: calc(var(--nav-height) + 2rem) 1.5rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
 /* Section base */
 section {
   position: relative;

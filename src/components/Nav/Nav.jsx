@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { VERSAO } from '../../data/guia/novidades.js'
 import './Nav.css'
 
 const NAV_ITEMS = [
@@ -9,11 +11,14 @@ const NAV_ITEMS = [
   { id: 'integrations', label: 'Integrações' },
   { id: 'profiles', label: 'Perfis' },
   { id: 'onboarding', label: 'Início rápido' },
+  { id: 'guia', label: 'Guia', rota: '/guia' },
 ]
 
 export default function Nav({ activeSection }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30)
@@ -21,11 +26,20 @@ export default function Nav({ activeSection }) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // Seções da página de apresentação: se estiver no guia, volta para "/" e rola até a seção.
   const scrollTo = (id) => {
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
-      setMobileOpen(false)
+    setMobileOpen(false)
+    const item = NAV_ITEMS.find((i) => i.id === id)
+    if (item?.rota) {
+      navigate(item.rota)
+      return
+    }
+    const rolar = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    if (pathname !== '/') {
+      navigate('/')
+      setTimeout(rolar, 80)
+    } else {
+      rolar()
     }
   }
 
@@ -54,7 +68,7 @@ export default function Nav({ activeSection }) {
           <span className="nav__logo-text">
             FAP<span className="nav__logo-accent">-AGENTE</span>
           </span>
-          <span className="nav__logo-version">v1.4.0</span>
+          <span className="nav__logo-version">v{VERSAO}</span>
         </button>
 
         {/* Desktop Links */}

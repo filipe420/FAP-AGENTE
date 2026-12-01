@@ -1,0 +1,23 @@
+// Glossário: textos curtos usados nos tooltips do modo iniciante.
+export const GLOSSARIO = {
+  vpn: { termo: 'VPN', def: 'Conexão segura com a rede interna da Dataprev (Prevnet). Sem ela, os sistemas internos (ALM, Sonar, Jenkins, banco…) não respondem.' },
+  token: { termo: 'Token', def: 'Uma senha gerada pelo próprio sistema só para programas. Tem o mesmo acesso que você, aparece uma vez e pode ser revogada sem trocar sua senha.' },
+  mcp: { termo: 'MCP', def: 'Model Context Protocol. É o "conector" que deixa o agente do Kiro consultar um sistema (banco, Sonar, Jenkins…). Cada conexão é um MCP rodando na sua máquina.' },
+  'variavel-ambiente': { termo: 'Variável de ambiente', def: 'Um valor guardado pelo Windows no seu usuário (por exemplo `SONAR_TOKEN`). Os programas leem o valor sem ele ficar escrito em arquivo do projeto.' },
+  terminal: { termo: 'Terminal', def: 'A janela de linha de comando (PowerShell ou cmd). No Kiro: menu Terminal → New Terminal. É lá que você digita os segredos, nunca no chat.' },
+  powershell: { termo: 'PowerShell', def: 'O terminal moderno do Windows. Os scripts `.ps1` do fap-agente rodam nele.' },
+  'mcp-json': { termo: 'mcp.json', def: 'Arquivo local `.kiro/settings/mcp.json` que lista as conexões do Kiro. Fica fora do git e nunca é commitado.' },
+  kiro: { termo: 'Kiro', def: 'O editor com agente de IA onde o FAP-AGENTE roda.' },
+  webhook: { termo: 'Webhook', def: 'Um endereço secreto que permite a um programa postar mensagens num canal do Teams. Quem tem a URL consegue postar, por isso ela é segredo.' },
+  venv: { termo: 'Ambiente Python (venv)', def: 'Uma instalação de Python separada, com os próprios pacotes, para não misturar com o Python global.' },
+  cookie: { termo: 'Cookie', def: 'O "crachá" que o navegador guarda depois do login. Quem tem o cookie entra como você até ele expirar: trate como senha.' },
+  'connection-string': { termo: 'Connection string', def: 'Texto com usuário, senha, servidor, porta e serviço do banco, no formato `USUARIO/SENHA@HOST:PORTA/SERVICE`. Contém senha.' },
+  'health-rule': { termo: 'Health rule', def: 'Regra do AppDynamics que define quando uma aplicação está "doente" (lenta, com erros). Quando é violada, vira alerta.' },
+  skill: { termo: 'Skill', def: 'Uma receita que o agente segue para uma tarefa (ex.: triagem do Sonar). Você não precisa chamá-la pelo nome: basta pedir com suas palavras.' },
+  steering: { termo: 'Steering', def: 'Instruções permanentes que o agente lê sempre (padrões do projeto, quando usar cada conexão).' },
+  ib: { termo: 'IB', def: 'Item de backlog: o work item do IBM EWM (ALM) que descreve uma demanda.' },
+  alm: { termo: 'ALM', def: 'IBM Engineering Lifecycle Management: requisitos (RM/ELM) e work items (CCM/EWM) do FAP.' },
+  'quality-gate': { termo: 'Quality gate', def: 'Conjunto de condições do Sonar (cobertura, bugs, vulnerabilidades) que o código precisa cumprir para "passar".' },
+  '401': { termo: 'Erro 401', def: 'O sistema não reconheceu sua credencial: token ou senha errados, expirados ou não carregados.' },
+  aprovacao: { termo: 'Aprovar variável no Kiro', def: 'O Kiro só repassa uma variável de ambiente para um MCP se o nome dela estiver em "Mcp Approved Env Vars". O fap-agente aprova sozinho pelo `aprovar-variaveis-kiro.ps1`.' },
+}

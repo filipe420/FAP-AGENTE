@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react'
+import { VERSAO } from '../data/guia/novidades.js'
 import './HowItWorksSection.css'
 
 const FLOW_STEPS = [
@@ -124,7 +125,7 @@ export default function HowItWorksSection() {
             <div className="how__context-agent">
               <div className="how__context-agent-icon">🤖</div>
               <div className="how__context-agent-name">FAP-AGENTE</div>
-              <div className="how__context-agent-version">v1.4.0</div>
+              <div className="how__context-agent-version">v{VERSAO}</div>
             </div>
           </div>
           <div className="how__context-items">
